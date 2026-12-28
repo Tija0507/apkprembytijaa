@@ -124,13 +124,16 @@
             <li>Buka bagian <strong>Keranjang &amp; Pemesanan</strong> di bawah.</li>
             <li>Isi nama/catatan (misal: tipe HP atau email untuk Canva Pro).</li>
             <li>Klik <strong>Checkout via WhatsApp</strong> untuk kirim format otomatis.</li>
-            <li>Lakukan pembayaran &amp; kirim bukti transfer ke admin.</li>
+            <li>Tunggu konfirmasi stok dari admin, lalu lakukan pembayaran &amp; kirim bukti transfer.</li>
           </ol>
         </div>
 
         <div class="info-card">
           <h3>Metode Pembayaran</h3>
-          <div class="pay-item"><strong>QRIS:</strong> Scan kode QR di bawah ini</div>
+          <div class="warning-box" style="margin-bottom: 14px; box-shadow: none;">
+            💡 <strong>Info Penting:</strong> Mohon lakukan <strong>checkout terlebih dahulu</strong> dan tanyakan ketersediaan stok ke admin sebelum melakukan pembayaran agar tidak terjadi kendala refund/antrean.
+          </div>
+          <div class="pay-item"><strong>QRIS:</strong> Scan kode QR di bawah ini setelah stok dikonfirmasi</div>
           <div class="qris-placeholder">
             <img src="qris.jpg" alt="QRIS Aplikasi Premium by Tijaa" class="qris-img" />
           </div>
@@ -201,4 +204,15 @@
   <footer id="contact" class="footer">
     <div class="container footer-inner">
       <p><strong>Aplikasi Premium by Tijaa</strong> — Langganan Digital Terpercaya</p>
-      <a href="
+      <a href="https://wa.me/6285731292816" target="_blank" class="btn btn-outline">Hubungi Admin di WhatsApp</a>
+    </div>
+  </footer>
+
+  <!-- FLOATING CART BUTTON (MOBILE) -->
+  <a href="#keranjang-section" class="floating-cart" id="floatingCart">
+    🛒 <span id="floatCartCount">0</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
