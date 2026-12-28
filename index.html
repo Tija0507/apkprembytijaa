@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 
@@ -29,7 +29,7 @@
         <a href="#keranjang-section" class="cart-btn-nav">
           🛒 <span class="cart-text">Keranjang</span> (<span id="navCartCount">0</span>)
         </a>
-        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">☰</button>
+        <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Menu">☰</button>
       </div>
     </div>
   </header>
@@ -69,15 +69,15 @@
       <div class="filter-bar">
         <input type="text" id="searchInput" class="search-input" placeholder="Cari aplikasi (misal: Netflix, Canva, CapCut)..." />
         <div class="category-tabs" id="categoryTabs">
-          <button class="tab-btn active" data-category="Semua">Semua</button>
-          <button class="tab-btn" data-category="Streaming">Streaming</button>
-          <button class="tab-btn" data-category="Editing">Editing</button>
-          <button class="tab-btn" data-category="AI">AI</button>
-          <button class="tab-btn" data-category="Musik">Musik</button>
+          <button type="button" class="tab-btn active" data-category="Semua">Semua</button>
+          <button type="button" class="tab-btn" data-category="Streaming">Streaming</button>
+          <button type="button" class="tab-btn" data-category="Editing">Editing</button>
+          <button type="button" class="tab-btn" data-category="AI">AI</button>
+          <button type="button" class="tab-btn" data-category="Musik">Musik</button>
         </div>
       </div>
 
-      <!-- Grid Kartu Aplikasi (Semua Paket Langsung Tampil) -->
+      <!-- Grid Kartu Aplikasi -->
       <div id="catalogGrid" class="catalog-grid">
         <p class="loading-text">Memuat daftar harga terbaru...</p>
       </div>
@@ -94,11 +94,11 @@
       </div>
 
       <div class="guide-tabs" id="guideTabs">
-        <button class="tab-btn active" data-guide="chatgpt">ChatGPT</button>
-        <button class="tab-btn" data-guide="canva">Canva</button>
-        <button class="tab-btn" data-guide="spotify">Spotify</button>
-        <button class="tab-btn" data-guide="capcut">CapCut</button>
-        <button class="tab-btn" data-guide="nonton">Paket Nonton</button>
+        <button type="button" class="tab-btn active" data-guide="chatgpt">ChatGPT</button>
+        <button type="button" class="tab-btn" data-guide="canva">Canva</button>
+        <button type="button" class="tab-btn" data-guide="spotify">Spotify</button>
+        <button type="button" class="tab-btn" data-guide="capcut">CapCut</button>
+        <button type="button" class="tab-btn" data-guide="nonton">Paket Nonton</button>
       </div>
 
       <div class="guide-card">
@@ -167,7 +167,7 @@
           <label for="buyerNote">Catatan / Tipe HP / Email (Khusus Canva)</label>
           <textarea id="buyerNote" rows="2" placeholder="Contoh: Netflix untuk iPhone, Canva ke emailku@gmail.com"></textarea>
 
-          <button id="checkoutWaBtn" class="btn btn-primary btn-full">
+          <button type="button" id="checkoutWaBtn" class="btn btn-primary btn-full">
             Checkout via WhatsApp
           </button>
         </div>
@@ -213,6 +213,6 @@
     🛒 <span id="floatCartCount">0</span>
   </a>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
