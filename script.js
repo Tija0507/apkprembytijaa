@@ -17,6 +17,35 @@ const FALLBACK_PRODUCTS = [
   { kategori: "Editing", nama_app: "CANVA PRO", badge: "", paket: "Member Edu (Lifetime)", harga: 12000, status: "Tersedia" }
 ];
 
+// Panduan & Perbedaan Paket (Tab Gambar .jpg)
+const GUIDE_DATA = {
+  chatgpt: {
+    caption: "Perbedaan Paket Go • Plus • Pro",
+    src: "panduan-chatgpt.jpg",
+    alt: "Perbedaan Paket ChatGPT"
+  },
+  canva: {
+    caption: "Perbedaan Paket Canva Pro",
+    src: "panduan-canva.jpg",
+    alt: "Perbedaan Paket Canva"
+  },
+  spotify: {
+    caption: "Perbedaan Paket Spotify Premium",
+    src: "panduan-spotify.jpg",
+    alt: "Perbedaan Paket Spotify"
+  },
+  capcut: {
+    caption: "Perbedaan Paket CapCut Pro",
+    src: "panduan-capcut.jpg",
+    alt: "Perbedaan Paket CapCut"
+  },
+  nonton: {
+    caption: "Perbedaan Paket Nonton (Sharing vs Private)",
+    src: "panduan-nonton.jpg",
+    alt: "Perbedaan Paket Nonton"
+  }
+};
+
 let allProducts = [];
 let cart = [];
 let activeCategory = "Semua";
@@ -195,12 +224,27 @@ document.getElementById("checkoutWaBtn").addEventListener("click", () => {
 });
 
 document.getElementById("searchInput").addEventListener("input", renderCatalog);
-document.querySelectorAll(".tab-btn").forEach(btn => {
+document.querySelectorAll("#categoryTabs .tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll("#categoryTabs .tab-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     activeCategory = btn.dataset.category;
     renderCatalog();
+  });
+});
+
+document.querySelectorAll("#guideTabs .tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#guideTabs .tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    const item = GUIDE_DATA[btn.dataset.guide];
+    if (!item) return;
+
+    document.getElementById("guideCaption").textContent = item.caption;
+    const img = document.getElementById("guideImage");
+    img.src = item.src;
+    img.alt = item.alt;
   });
 });
 
