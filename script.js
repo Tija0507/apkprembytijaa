@@ -1,4 +1,4 @@
-// 1. LINK CSV GOOGLE SHEETS KAMU (Sudah Terpasang)
+// 1. LINK CSV GOOGLE SHEETS KAMU
 const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRdZ9yj5XXNoerU4WflHUJqj0zP5Bga6X392Yr5mf9xMaoAEW8O3FB9f0uKzC-ZOv-6fox782yTDyV5/pub?gid=0&single=true&output=csv";
 
 // 2. NOMOR WHATSAPP ADMIN (format 62...)
@@ -116,11 +116,13 @@ async function loadProducts() {
 
 function renderCatalog() {
   const grid = document.getElementById("catalogGrid");
-  const keyword = document.getElementById("searchInput").value.toLowerCase();
+  if (!grid) return;
+  const searchEl = document.getElementById("searchInput");
+  const keyword = searchEl ? searchEl.value.toLowerCase() : "";
 
   const filtered = allProducts.filter(p => {
-    const matchCat = activeCategory === "Semua" || p.kategori.toLowerCase() === activeCategory.toLowerCase();
-    const matchKey = p.nama_app.toLowerCase().includes(keyword) || p.paket.toLowerCase().includes(keyword);
+    const matchCat = activeCategory === "Semua" || (p.kategori || "").toLowerCase() === activeCategory.toLowerCase();
+    const matchKey = (p.nama_app || "").toLowerCase().includes(keyword) || (p.paket || "").toLowerCase().includes(keyword);
     return matchCat && matchKey;
   });
 
@@ -180,8 +182,12 @@ window.removeFromCart = function(index) {
 function renderCart() {
   const cartEl = document.getElementById("cartItems");
   const totalEl = document.getElementById("cartTotal");
-  document.getElementById("navCartCount").textContent = cart.length;
-  document.getElementById("floatCartCount").textContent = cart.length;
+  const navCount = document.getElementById("navCartCount");
+  const floatCount = document.getElementById("floatCartCount");
+
+  if (navCount) navCount.textContent = cart.length;
+  if (floatCount) floatCount.textContent = cart.length;
+  if (!cartEl || !totalEl) return;
 
   if (cart.length === 0) {
     cartEl.innerHTML = `<p class="empty-cart">Keranjang masih kosong. Yuk pilih aplikasi favoritmu di atas!</p>`;
@@ -206,24 +212,31 @@ function renderCart() {
   totalEl.textContent = formatRp(total);
 }
 
-document.getElementById("checkoutWaBtn").addEventListener("click", () => {
-  if (cart.length === 0) {
-    alert("Keranjang masih kosong! Tambahkan paket dulu ya.");
-    return;
-  }
-  const name = document.getElementById("buyerName").value.trim() || "-";
-  const note = document.getElementById("buyerNote").value.trim() || "-";
-  let total = 0;
-  const listText = cart.map((item, i) => {
-    total += item.harga;
-    return `${i + 1}. ${item.nama_app} (${item.paket}) - ${formatRp(item.harga)}`;
-  }).join("\n");
+const checkoutBtn = document.getElementById("checkoutWaBtn");
+if (checkoutBtn) {
+  checkoutBtn.addEventListener("click", () => {
+    if (cart.length === 0) {
+      alert("Keranjang masih kosong! Tambahkan paket dulu ya.");
+      return;
+    }
+    const name = document.getElementById("buyerName").value.trim() || "-";
+    const note = document.getElementById("buyerNote").value.trim() || "-";
+    let total = 0;
+    const listText = cart.map((item, i) => {
+      total += item.harga;
+      return `${i + 1}. ${item.nama_app} (${item.paket}) - ${formatRp(item.harga)}`;
+    }).join("\n");
 
-  const message = `Halo admin *Aplikasi Premium by Tijaa*, saya mau order:\n\n${listText}\n\n*Total: ${formatRp(total)}*\nNama: ${name}\nCatatan: ${note}`;
-  window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`, "_blank");
-});
+    const message = `Halo admin *Aplikasi Premium by Tijaa*, saya mau order:\n\n${listText}\n\n*Total: ${formatRp(total)}*\nNama: ${name}\nCatatan: ${note}`;
+    window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`, "_blank");
+  });
+}
 
-document.getElementById("searchInput").addEventListener("input", renderCatalog);
+const searchInput = document.getElementById("searchInput");
+if (searchInput) {
+  searchInput.addEventListener("input", renderCatalog);
+}
+
 document.querySelectorAll("#categoryTabs .tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("#categoryTabs .tab-btn").forEach(b => b.classList.remove("active"));
@@ -241,15 +254,22 @@ document.querySelectorAll("#guideTabs .tab-btn").forEach(btn => {
     const item = GUIDE_DATA[btn.dataset.guide];
     if (!item) return;
 
-    document.getElementById("guideCaption").textContent = item.caption;
-    const img = document.getElementById("guideImage");
-    img.src = item.src;
-    img.alt = item.alt;
+    const captionEl = document.getElementById("guideCaption");
+    const imgEl = document.getElementById("guideImage");
+    if (captionEl) captionEl.textContent = item.caption;
+    if (imgEl) {
+      imgEl.src = item.src;
+      imgEl.alt = item.alt;
+    }
   });
 });
 
-document.getElementById("hamburgerBtn").addEventListener("click", () => {
-  document.getElementById("navLinks").classList.toggle("open");
-});
+const hamburgerBtn = document.getElementById("hamburgerBtn");
+if (hamburgerBtn) {
+  hamburgerBtn.addEventListener("click", () => {
+    const navLinks = document.getElementById("navLinks");
+    if (navLinks) navLinks.classList.toggle("open");
+  });
+}
 
 loadProducts();
