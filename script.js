@@ -4,7 +4,7 @@ const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR
 // 2. NOMOR WHATSAPP ADMIN (format 62...)
 const ADMIN_WA = "6285731292816";
 
-// Data cadangan lengkap (tetap tampil walau Google Sheets sedang lambat/gagal dimuat)
+// Data cadangan lengkap (langsung tampil sebelum fetch selesai)
 const FALLBACK_PRODUCTS = [
   { kategori: "Streaming", nama_app: "NETFLIX PREMIUM", badge: "Best Seller", paket: "1 user 1 minggu", harga: 13000, status: "Tersedia" },
   { kategori: "Streaming", nama_app: "NETFLIX PREMIUM", badge: "Best Seller", paket: "2 user 1 bulan", harga: 18000, status: "Tersedia" },
@@ -143,7 +143,7 @@ function renderCatalog() {
             <div class="package-name">${pkg.paket}</div>
             <div class="package-price">${formatRp(pkg.harga)}</div>
           </div>
-          <button class="add-btn" ${isOut ? "disabled" : `onclick="addToCart('${safeName}','${safePaket}',${pkg.harga})"`}>
+          <button type="button" class="add-btn" ${isOut ? "disabled" : `onclick="addToCart('${safeName}','${safePaket}',${pkg.harga})"`}>
             ${isOut ? "Habis" : "+ Tambah"}
           </button>
         </div>
@@ -197,7 +197,7 @@ function renderCart() {
           <strong>${item.nama_app}</strong> — ${item.paket}<br>
           <small style="color: var(--blue); font-weight:600;">${formatRp(item.harga)}</small>
         </div>
-        <button class="remove-btn" onclick="removeFromCart(${idx})">Hapus</button>
+        <button type="button" class="remove-btn" onclick="removeFromCart(${idx})">Hapus</button>
       </div>
     `;
   }).join("");
@@ -206,11 +206,9 @@ function renderCart() {
 }
 
 async function initApp() {
-  // Tampilkan data cadangan langsung supaya layar tidak kosong
   allProducts = FALLBACK_PRODUCTS;
   renderCatalog();
 
-  // Pasang semua tombol & interaksi
   const checkoutBtn = document.getElementById("checkoutWaBtn");
   if (checkoutBtn) {
     checkoutBtn.addEventListener("click", () => {
@@ -263,7 +261,6 @@ async function initApp() {
     });
   }
 
-  // Ambil harga terbaru dari Google Sheets di belakang layar
   if (GOOGLE_SHEET_CSV_URL) {
     try {
       const res = await fetch(GOOGLE_SHEET_CSV_URL, { cache: "no-store" });
