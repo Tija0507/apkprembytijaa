@@ -18,6 +18,7 @@
 
       <nav class="nav-links" id="navLinks">
         <a href="#katalog">Daftar Harga</a>
+        <a href="#panduan-paket">Panduan Paket</a>
         <a href="#cara-order">Cara Order</a>
         <a href="#keranjang-section">Keranjang &amp; Pemesanan</a>
         <a href="#faq">FAQ</a>
@@ -83,6 +84,30 @@
     </div>
   </section>
 
+  <!-- PANDUAN & PERBEDAAN PAKET -->
+  <section id="panduan-paket" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="hero-eyebrow">PANDUAN PAKET</span>
+        <h2 class="section-title">Panduan &amp; Perbedaan Paket</h2>
+        <p class="section-desc">Klik tab aplikasi di bawah untuk melihat perbedaan paket sebelum checkout.</p>
+      </div>
+
+      <div class="guide-tabs" id="guideTabs">
+        <button class="tab-btn active" data-guide="chatgpt">ChatGPT</button>
+        <button class="tab-btn" data-guide="canva">Canva</button>
+        <button class="tab-btn" data-guide="spotify">Spotify</button>
+        <button class="tab-btn" data-guide="capcut">CapCut</button>
+        <button class="tab-btn" data-guide="nonton">Paket Nonton</button>
+      </div>
+
+      <div class="guide-card">
+        <p id="guideCaption" class="guide-caption">Perbedaan Paket Go • Plus • Pro</p>
+        <img id="guideImage" src="panduan-chatgpt.jpg" alt="Perbedaan Paket ChatGPT" class="guide-img" />
+      </div>
+    </div>
+  </section>
+
   <!-- CARA ORDER & PAYMENT -->
   <section id="cara-order" class="section section-soft">
     <div class="container">
@@ -109,9 +134,7 @@
           <div class="pay-item"><strong>SeaBank:</strong> (Isi No. Rekening Kamu) (a.n. Siti Khotijah)</div>
           <div class="pay-item"><strong>QRIS:</strong> Scan kode QR di bawah ini</div>
           <div class="qris-placeholder">
-            <!-- Jika sudah upload gambar QRIS ke GitHub, hapus komentar baris <img> di bawah dan hapus <span> -->
-            <!-- <img src="qris.jpg" alt="QRIS Aplikasi Premium by Tijaa" style="max-width: 100%; border-radius: 10px;" /> -->
-            <span>Tempat Gambar QRIS<br><small>(Upload file qris.jpg ke GitHub)</small></span>
+            <img src="qris.jpg" alt="QRIS Aplikasi Premium by Tijaa" class="qris-img" />
           </div>
         </div>
       </div>
