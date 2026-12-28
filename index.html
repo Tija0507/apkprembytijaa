@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Premium by Tijaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand">Aplikasi Premium by Tijaa</a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#katalog">Daftar Harga</a>
+        <a href="#cara-order">Cara Order</a>
+        <a href="#keranjang-section">Keranjang &amp; Pemesanan</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#keranjang-section" class="cart-btn-nav">
+          🛒 <span class="cart-text">Keranjang</span> (<span id="navCartCount">0</span>)
+        </a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="beranda" class="hero">
+    <div class="hero-bg-circle"></div>
+    <div class="container hero-content">
+      <span class="hero-eyebrow">LANGGANAN DIGITAL PILIHANMU</span>
+      <h1 class="hero-title">Selamat Datang di Aplikasi Premium by Tijaa</h1>
+      <p class="hero-desc">
+        Solusi langganan aplikasi hiburan, editing, musik, dan AI resmi dengan harga terjangkau, proses cepat, dan full garansi.
+      </p>
+
+      <div class="warning-box">
+        ⚠️ <strong>PERINGATAN:</strong> Harap baca Syarat &amp; Ketentuan terlebih dahulu sebelum melakukan order agar tidak terjadi kesalahpahaman.
+      </div>
+
+      <div class="hero-buttons">
+        <a href="#katalog" class="btn btn-primary">Daftar Harga Aplikasi</a>
+        <a href="#cara-order" class="btn btn-outline">Format Pemesanan</a>
+        <a href="#contact" class="btn btn-outline">Contact Admin</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATALOG PRODUK -->
+  <section id="katalog" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="hero-eyebrow">KATALOG APLIKASI</span>
+        <h2 class="section-title">Daftar Harga Aplikasi</h2>
+        <p class="section-desc">Pilih paket favoritmu. Kamu bisa menambahkan lebih dari satu paket ke keranjang.</p>
+      </div>
+
+      <!-- Search & Filter -->
+      <div class="filter-bar">
+        <input type="text" id="searchInput" class="search-input" placeholder="Cari aplikasi (misal: Netflix, Canva, CapCut)..." />
+        <div class="category-tabs" id="categoryTabs">
+          <button class="tab-btn active" data-category="Semua">Semua</button>
+          <button class="tab-btn" data-category="Streaming">Streaming</button>
+          <button class="tab-btn" data-category="Editing">Editing</button>
+          <button class="tab-btn" data-category="AI">AI</button>
+          <button class="tab-btn" data-category="Musik">Musik</button>
+        </div>
+      </div>
+
+      <!-- Grid Kartu Aplikasi (Semua Paket Langsung Tampil) -->
+      <div id="catalogGrid" class="catalog-grid">
+        <p class="loading-text">Memuat daftar harga terbaru...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA ORDER & PAYMENT -->
+  <section id="cara-order" class="section section-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="hero-eyebrow">PANDUAN</span>
+        <h2 class="section-title">Cara Order &amp; Pembayaran</h2>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Langkah Pemesanan</h3>
+          <ol class="steps-list">
+            <li>Pilih aplikasi &amp; paket di daftar harga, klik <strong>+ Tambah</strong>.</li>
+            <li>Buka bagian <strong>Keranjang &amp; Pemesanan</strong> di bawah.</li>
+            <li>Isi nama/catatan (misal: tipe HP atau email untuk Canva Pro).</li>
+            <li>Klik <strong>Checkout via WhatsApp</strong> untuk kirim format otomatis.</li>
+            <li>Lakukan pembayaran &amp; kirim bukti transfer ke admin.</li>
+          </ol>
+        </div>
+
+        <div class="info-card">
+          <h3>Metode Pembayaran</h3>
+          <div class="pay-item"><strong>DANA:</strong> 0857-3129-2816 (a.n. Siti Khotijah)</div>
+          <div class="pay-item"><strong>SeaBank:</strong> (Isi No. Rekening Kamu) (a.n. Siti Khotijah)</div>
+          <div class="pay-item"><strong>QRIS:</strong> Scan kode QR di bawah ini</div>
+          <div class="qris-placeholder">
+            <!-- Jika sudah upload gambar QRIS ke GitHub, hapus komentar baris <img> di bawah dan hapus <span> -->
+            <!-- <img src="qris.jpg" alt="QRIS Aplikasi Premium by Tijaa" style="max-width: 100%; border-radius: 10px;" /> -->
+            <span>Tempat Gambar QRIS<br><small>(Upload file qris.jpg ke GitHub)</small></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KERANJANG & FORM CHECKOUT -->
+  <section id="keranjang-section" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="hero-eyebrow">CHECKOUT</span>
+        <h2 class="section-title">Keranjang &amp; Pemesanan</h2>
+      </div>
+
+      <div class="cart-card">
+        <div id="cartItems" class="cart-items">
+          <p class="empty-cart">Keranjang masih kosong. Yuk pilih aplikasi favoritmu di atas!</p>
+        </div>
+
+        <div class="cart-total-row">
+          <span>Total Pembayaran</span>
+          <strong id="cartTotal">Rp 0</strong>
+        </div>
+
+        <div class="checkout-form">
+          <label for="buyerName">Nama Pemesan</label>
+          <input type="text" id="buyerName" placeholder="Contoh: Tija" />
+
+          <label for="buyerNote">Catatan / Tipe HP / Email (Khusus Canva)</label>
+          <textarea id="buyerNote" rows="2" placeholder="Contoh: Netflix untuk iPhone, Canva ke emailku@gmail.com"></textarea>
+
+          <button id="checkoutWaBtn" class="btn btn-primary btn-full">
+            Checkout via WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section section-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="hero-eyebrow">TANYA JAWAB</span>
+        <h2 class="section-title">Pertanyaan yang Sering Ditanyakan</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Apakah semua aplikasi bergaransi?</summary>
+          <p>Ya, semua pesanan full garansi sesuai durasi paket selama pembeli mematuhi Syarat &amp; Ketentuan yang berlaku.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Berapa lama proses akun aktif setelah transfer?</summary>
+          <p>Proses cepat sekitar 5–15 menit saat jam operasional admin.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Apa beda 1 User, 2 User, dan Private?</summary>
+          <p>Sharing (1 user/2 user) berbagi akun dengan batas profil masing-masing, sedangkan Private khusus 1 akun penuh milikmu sendiri.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER / CONTACT -->
+  <footer id="contact" class="footer">
+    <div class="container footer-inner">
+      <p><strong>Aplikasi Premium by Tijaa</strong> — Langganan Digital Terpercaya</p>
+      <a href="https://wa.me/6285731292816" target="_blank" class="btn btn-outline">Hubungi Admin di WhatsApp</a>
+    </div>
+  </footer>
+
+  <!-- FLOATING CART BUTTON (MOBILE) -->
+  <a href="#keranjang-section" class="floating-cart" id="floatingCart">
+    🛒 <span id="floatCartCount">0</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
