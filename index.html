@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
 
@@ -21,6 +21,7 @@
         <a href="#panduan-paket">Panduan Paket</a>
         <a href="#cara-order">Cara Order</a>
         <a href="#keranjang-section">Keranjang &amp; Pemesanan</a>
+        <a href="#testi-section">Testi</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -38,14 +39,17 @@
   <section id="beranda" class="hero">
     <div class="hero-bg-circle"></div>
     <div class="container hero-content">
-      <span class="hero-eyebrow">LANGGANAN DIGITAL PILIHANMU</span>
+      <div class="hero-meta">
+        <span class="hero-eyebrow">LANGGANAN DIGITAL PILIHANMU</span>
+        <span class="status-pill" id="heroStatusPill">Memuat status...</span>
+      </div>
       <h1 class="hero-title">Selamat Datang di Aplikasi Premium by Tijaa</h1>
       <p class="hero-desc">
-        Solusi langganan aplikasi hiburan, editing, musik, dan AI resmi dengan harga terjangkau, proses cepat, dan full garansi.
+        Solusi langganan aplikasi hiburan, editing, musik, dan AI resmi dengan harga terjangkau, proses cepat, dan full garansi sesuai S&amp;K admin.
       </p>
 
       <div class="warning-box">
-        ⚠️ <strong>PERINGATAN:</strong> Harap baca Syarat &amp; Ketentuan terlebih dahulu sebelum melakukan order agar tidak terjadi kesalahpahaman.
+        ⚠️ <strong>PERINGATAN S&amp;K &amp; GARANSI:</strong> Seluruh pembeli wajib mematuhi S&amp;K yang diberikan admin (mengikuti ketentuan masing-masing penyedia layanan). Jika terjadi <em>error</em>, garansi berlaku selama S&amp;K dipatuhi; pelanggaran S&amp;K membuat garansi hangus. Pesanan yang sudah diproses dan bermasalah dari pihak pelanggan tidak dapat di-<em>refund</em>.
       </div>
 
       <div class="hero-buttons">
@@ -85,7 +89,7 @@
   </section>
 
   <!-- PANDUAN & PERBEDAAN PAKET -->
-  <section id="panduan-paket" class="section">
+  <section id="panduan-paket" class="section section-soft">
     <div class="container">
       <div class="section-header">
         <span class="hero-eyebrow">PANDUAN PAKET</span>
@@ -109,7 +113,7 @@
   </section>
 
   <!-- CARA ORDER & PAYMENT -->
-  <section id="cara-order" class="section section-soft">
+  <section id="cara-order" class="section">
     <div class="container">
       <div class="section-header">
         <span class="hero-eyebrow">PANDUAN</span>
@@ -122,16 +126,16 @@
           <ol class="steps-list">
             <li>Pilih aplikasi &amp; paket di daftar harga, klik <strong>+ Tambah</strong>.</li>
             <li>Buka bagian <strong>Keranjang &amp; Pemesanan</strong> di bawah.</li>
-            <li>Isi nama/catatan (misal: tipe HP atau email untuk Canva Pro).</li>
-            <li>Klik <strong>Checkout via WhatsApp</strong> untuk kirim format otomatis.</li>
-            <li>Tunggu konfirmasi stok dari admin, lalu lakukan pembayaran &amp; kirim bukti transfer.</li>
+            <li>Lengkapi nama, centang persetujuan S&amp;K admin, serta data wajib jika ada Canva/Streaming.</li>
+            <li>Klik <strong>Checkout via WhatsApp</strong> untuk izin cek stok terlebih dahulu.</li>
+            <li>Setelah stok dikonfirmasi admin, lakukan pembayaran QRIS &amp; kirim bukti transfer.</li>
           </ol>
         </div>
 
         <div class="info-card">
           <h3>Metode Pembayaran</h3>
           <div class="warning-box" style="margin-bottom: 14px; box-shadow: none;">
-            💡 <strong>Info Penting:</strong> Mohon lakukan <strong>checkout terlebih dahulu</strong> dan tanyakan ketersediaan stok ke admin sebelum melakukan pembayaran agar tidak terjadi kendala refund/antrean.
+            💡 <strong>Info Penting:</strong> Mohon lakukan <strong>checkout terlebih dahulu</strong> dan tanyakan ketersediaan stok ke admin sebelum melakukan pembayaran. Patuhi S&amp;K admin agar garansi tetap berlaku; kesalahan dari pihak pelanggan setelah diproses tidak dapat di-<em>refund</em>.
           </div>
           <div class="pay-item"><strong>QRIS:</strong> Scan kode QR di bawah ini setelah stok dikonfirmasi</div>
           <div class="qris-placeholder">
@@ -143,7 +147,7 @@
   </section>
 
   <!-- KERANJANG & FORM CHECKOUT -->
-  <section id="keranjang-section" class="section">
+  <section id="keranjang-section" class="section section-soft">
     <div class="container">
       <div class="section-header">
         <span class="hero-eyebrow">CHECKOUT</span>
@@ -151,26 +155,72 @@
       </div>
 
       <div class="cart-card">
+        <div id="closedNoticeInline" class="closed-inline-alert" style="display: none;">
+          🌙 <strong>Layanan Sedang Tutup (00.00–08.00 WIB):</strong> Anda tetap dapat melakukan checkout, namun pesan akan diproses dan dibalas oleh admin mulai pukul <strong>08.00 WIB</strong>.
+        </div>
+
         <div id="cartItems" class="cart-items">
           <p class="empty-cart">Keranjang masih kosong. Yuk pilih aplikasi favoritmu di atas!</p>
         </div>
 
         <div class="cart-total-row">
-          <span>Total Pembayaran</span>
+          <span>Total Pemesanan</span>
           <strong id="cartTotal">Rp 0</strong>
         </div>
 
         <div class="checkout-form">
-          <label for="buyerName">Nama Pemesan</label>
+          <label for="buyerName">Nama Pemesan *</label>
           <input type="text" id="buyerName" placeholder="Contoh: Tija" />
 
-          <label for="buyerNote">Catatan / Tipe HP / Email (Khusus Canva)</label>
-          <textarea id="buyerNote" rows="2" placeholder="Contoh: Netflix untuk iPhone, Canva ke emailku@gmail.com"></textarea>
+          <div id="canvaFieldGroup" class="dynamic-field">
+            <label for="canvaEmail">Email Canva (Wajib untuk paket Canva) *</label>
+            <input type="email" id="canvaEmail" placeholder="Contoh: emailku@gmail.com" />
+          </div>
 
-          <button type="button" id="checkoutWaBtn" class="btn btn-primary btn-full">
-            Checkout via WhatsApp
-          </button>
+          <div id="streamingFieldGroup" class="dynamic-field">
+            <label for="deviceType">Tipe HP Lengkap (Wajib untuk aplikasi Streaming) *</label>
+            <input type="text" id="deviceType" placeholder="Contoh: iPhone 13 iOS 18 / Samsung Galaxy A55" />
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="agreeSnk" />
+            <span>Saya akan membaca S&amp;K yang diberi admin</span>
+          </label>
+
+          <p id="checkoutValidationMsg" class="validation-msg" aria-live="polite"></p>
+
+          <div class="checkout-actions">
+            <button type="button" id="checkoutWaBtn" class="btn btn-primary btn-full" disabled>
+              Checkout via WhatsApp
+            </button>
+            <button type="button" id="copyOrderBtn" class="btn btn-outline btn-full">
+              Salin Format Pesanan
+            </button>
+          </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTI INSTAGRAM -->
+  <section id="testi-section" class="section">
+    <div class="container">
+      <div class="testi-card">
+        <div class="testi-copy">
+          <span class="status-pill">Sorotan: testi</span>
+          <h2 class="section-title" style="margin-top: 8px;">Testimoni Pelanggan</h2>
+          <p class="section-desc">
+            Lihat testinya di sorotan <strong>"testi"</strong> pada akun Instagram publik <strong>@luv.tijaa</strong>.
+          </p>
+        </div>
+        <a
+          href="https://www.instagram.com/luv.tijaa?bqrl=czEybGsybHRyYzh2"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          Buka @luv.tijaa
+        </a>
       </div>
     </div>
   </section>
@@ -186,11 +236,11 @@
       <div class="faq-list">
         <details class="faq-item">
           <summary>Apakah semua aplikasi bergaransi?</summary>
-          <p>Ya, semua pesanan full garansi sesuai durasi paket selama pembeli mematuhi Syarat &amp; Ketentuan yang berlaku.</p>
+          <p>Garansi berlaku sesuai ketentuan masing-masing admin/penyedia layanan selama S&amp;K dipatuhi. Pelanggaran S&amp;K membuat garansi hangus, dan kendala dari pihak pelanggan setelah diproses tidak dapat di-<em>refund</em>.</p>
         </details>
         <details class="faq-item">
           <summary>Berapa lama proses akun aktif setelah transfer?</summary>
-          <p>Proses cepat sekitar 5–15 menit saat jam operasional admin.</p>
+          <p>Proses cepat sekitar 5–15 menit saat jam operasional admin (08.00–24.00 WIB). Di luar jam tersebut, pesan akan diproses mulai pukul 08.00 WIB.</p>
         </details>
         <details class="faq-item">
           <summary>Apa beda 1 User, 2 User, dan Private?</summary>
@@ -204,7 +254,9 @@
   <footer id="contact" class="footer">
     <div class="container footer-inner">
       <p><strong>Aplikasi Premium by Tijaa</strong> — Langganan Digital Terpercaya</p>
-      <a href="https://wa.me/6285731292816" target="_blank" class="btn btn-outline">Hubungi Admin di WhatsApp</a>
+      <a href="https://wa.me/6285731292816" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+        Hubungi Admin di WhatsApp
+      </a>
     </div>
   </footer>
 
@@ -213,6 +265,37 @@
     🛒 <span id="floatCartCount">0</span>
   </a>
 
-  <script src="script.js?v=3"></script>
+  <!-- MODAL NOTIFIKASI PRODUK MASUK KERANJANG -->
+  <div class="modal-backdrop" id="cartModal" aria-hidden="true">
+    <div class="modal-card">
+      <span class="modal-tag">BERHASIL DITAMBAHKAN 🩵</span>
+      <h3>Produk masuk keranjang</h3>
+      <p id="cartModalDesc" class="modal-desc">Paket berhasil ditambahkan ke keranjangmu.</p>
+      <div class="modal-actions">
+        <button type="button" id="continueShoppingBtn" class="btn btn-outline">Mau Nambah Produk</button>
+        <button type="button" id="goCheckoutBtn" class="btn btn-primary">Langsung Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL JAM TUTUP (00.00 - 08.00 WIB) -->
+  <div class="modal-backdrop blur-backdrop" id="closedModal" aria-hidden="true">
+    <div class="modal-card">
+      <span class="modal-tag">INFORMASI JAM OPERASIONAL</span>
+      <h3>Layanan Sedang Tutup Sementara</h3>
+      <p class="modal-desc">
+        Mohon maaf, saat ini layanan <strong>Aplikasi Premium by Tijaa</strong> sedang tutup (jam operasional <strong>08.00 – 24.00 WIB</strong>).
+        Anda tetap dapat melihat pricelist maupun melakukan checkout; pesan akan diproses dan dibalas admin mulai pukul <strong>08.00 WIB</strong>.
+      </p>
+      <div class="modal-actions vertical">
+        <button type="button" id="closeModalViewPriceBtn" class="btn btn-primary">Lihat Pricelist</button>
+        <a href="https://wa.me/6285731292816" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          Kontak Admin
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=5"></script>
 </body>
 </html>
