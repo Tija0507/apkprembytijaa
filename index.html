@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
 
@@ -45,7 +45,7 @@
       </div>
       <h1 class="hero-title">Selamat Datang di Aplikasi Premium by Tijaa</h1>
       <p class="hero-desc">
-        Solusi langganan aplikasi hiburan, editing, musik, dan AI resmi dengan harga terjangkau, proses cepat, dan full garansi sesuai S&amp;K admin.
+        Solusi langganan aplikasi hiburan, editing, musik, AI, produktif/tools, dan kebsos dengan harga terjangkau, proses cepat, dan full garansi sesuai S&amp;K admin.
       </p>
 
       <div class="warning-box">
@@ -71,19 +71,32 @@
 
       <!-- Search & Filter -->
       <div class="filter-bar">
-        <input type="text" id="searchInput" class="search-input" placeholder="Cari aplikasi (misal: Netflix, Canva, CapCut)..." />
+        <input type="text" id="searchInput" class="search-input" placeholder="Cari aplikasi (misal: Netflix, Canva, CapCut, Kebsos)..." />
         <div class="category-tabs" id="categoryTabs">
           <button type="button" class="tab-btn active" data-category="Semua">Semua</button>
           <button type="button" class="tab-btn" data-category="Streaming">Streaming</button>
           <button type="button" class="tab-btn" data-category="Editing">Editing</button>
           <button type="button" class="tab-btn" data-category="AI">AI</button>
           <button type="button" class="tab-btn" data-category="Musik">Musik</button>
+          <button type="button" class="tab-btn" data-category="Produktif/Tools">Produktif/Tools</button>
+          <button type="button" class="tab-btn" data-category="KEBSOS IG & TT">KEBSOS IG &amp; TT</button>
         </div>
       </div>
 
       <!-- Grid Kartu Aplikasi -->
       <div id="catalogGrid" class="catalog-grid">
-        <p class="loading-text">Memuat daftar harga terbaru...</p>
+        <p class="loading-text">Memuat daftar harga...</p>
+      </div>
+
+      <!-- Keterangan Kebsos (tampil di bawah pricelist dengan font kecil) -->
+      <div id="kebsosNoteBox" class="kebsos-note-box">
+        <strong>📌 Keterangan Kebsos IG &amp; TT (No Refill):</strong>
+        <ul>
+          <li>Khusus followers &amp; like Indo (no refill), proses maksimal 0–5 hari.</li>
+          <li>Khusus followers &amp; like mix luar, proses maksimal 1×24 jam (bisa lebih cepat tergantung antrean).</li>
+          <li>No refill: sistem tidak/jarang menurun; jika terjadi penurunan setelah proses, sangat bertahap dan tidak langsung.</li>
+          <li>Bisa request jumlah custom (misal: 257, 189) — tanyakan admin untuk penyesuaian.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -126,7 +139,7 @@
           <ol class="steps-list">
             <li>Pilih aplikasi &amp; paket di daftar harga, klik <strong>+ Tambah</strong>.</li>
             <li>Buka bagian <strong>Keranjang &amp; Pemesanan</strong> di bawah.</li>
-            <li>Lengkapi nama, centang persetujuan S&amp;K admin, serta data wajib jika ada Canva/Streaming.</li>
+            <li>Lengkapi nama, centang persetujuan S&amp;K admin, serta data wajib jika ada Canva/Streaming/YouTube.</li>
             <li>Klik <strong>Checkout via WhatsApp</strong> untuk izin cek stok terlebih dahulu.</li>
             <li>Setelah stok dikonfirmasi admin, lakukan pembayaran QRIS &amp; kirim bukti transfer.</li>
           </ol>
@@ -175,6 +188,11 @@
           <div id="canvaFieldGroup" class="dynamic-field">
             <label for="canvaEmail">Email Canva (Wajib untuk paket Canva) *</label>
             <input type="email" id="canvaEmail" placeholder="Contoh: emailku@gmail.com" />
+          </div>
+
+          <div id="youtubeFieldGroup" class="dynamic-field">
+            <label for="youtubeEmail">Email Baru (Wajib untuk YouTube — harus email yang masih baru) *</label>
+            <input type="email" id="youtubeEmail" placeholder="Contoh: emailbaru.yt@gmail.com" />
           </div>
 
           <div id="streamingFieldGroup" class="dynamic-field">
@@ -296,6 +314,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
