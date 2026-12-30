@@ -339,11 +339,11 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .app-title {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
   color: var(--navy);
 }
@@ -351,11 +351,48 @@ body {
 .app-badge {
   background: var(--blue-soft);
   color: var(--blue);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  padding: 5px 12px;
+  padding: 5px 11px;
   border-radius: 999px;
   white-space: nowrap;
+}
+
+.device-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.device-toggle-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.dev-btn {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--navy);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dev-btn.active {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
 }
 
 .package-list {
@@ -376,15 +413,21 @@ body {
 }
 
 .package-name {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--navy);
 }
 
 .package-price {
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 700;
   color: var(--blue);
+  margin-top: 2px;
+}
+
+.package-note {
+  font-size: 0.74rem;
+  color: var(--text-muted);
   margin-top: 2px;
 }
 
@@ -408,6 +451,31 @@ body {
   background: #cbd5e1;
   color: #475569;
   cursor: not-allowed;
+}
+
+/* KETERANGAN KEBSOS DI BAWAH PRICELIST */
+.kebsos-note-box {
+  margin-top: 24px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.kebsos-note-box strong {
+  color: var(--navy);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.kebsos-note-box ul {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
 
 /* PANDUAN & PERBEDAAN PAKET */
@@ -771,17 +839,9 @@ body {
 
 /* RESPONSIVE HP & TABLET */
 @media (max-width: 860px) {
-  .brand {
-    font-size: 0.92rem;
-  }
-
-  .cart-text {
-    display: none;
-  }
-
-  .hamburger {
-    display: inline-flex;
-  }
+  .brand { font-size: 0.92rem; }
+  .cart-text { display: none; }
+  .hamburger { display: inline-flex; }
 
   .nav-links {
     display: none;
@@ -796,11 +856,6 @@ body {
     box-shadow: var(--shadow);
   }
 
-  .nav-links.open {
-    display: flex;
-  }
-
-  .modal-actions {
-    grid-template-columns: 1fr;
-  }
+  .nav-links.open { display: flex; }
+  .modal-actions { grid-template-columns: 1fr; }
 }
