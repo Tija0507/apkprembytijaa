@@ -19,13 +19,15 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 76px;
 }
 
 body {
   font-family: 'Inter', sans-serif;
   background-color: var(--bg-white);
   color: var(--navy);
-  line-height: 1.5;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
 .container {
@@ -40,8 +42,8 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -63,15 +65,16 @@ body {
 
 .nav-links {
   display: flex;
-  gap: 18px;
+  gap: 16px;
 }
 
 .nav-links a {
   text-decoration: none;
   color: var(--navy);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
   white-space: nowrap;
+  transition: color 0.2s ease;
 }
 
 .nav-links a:hover {
@@ -112,7 +115,7 @@ body {
   position: relative;
   overflow: hidden;
   background: linear-gradient(180deg, var(--bg-soft) 0%, #ffffff 100%);
-  padding: 56px 0 48px;
+  padding: 58px 0 48px;
 }
 
 .hero-bg-circle {
@@ -128,7 +131,15 @@ body {
 
 .hero-content {
   position: relative;
-  max-width: 680px;
+  max-width: 700px;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
 .hero-eyebrow {
@@ -137,13 +148,30 @@ body {
   font-weight: 700;
   letter-spacing: 1.2px;
   color: var(--blue);
-  margin-bottom: 10px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--blue-soft);
+  color: var(--navy);
+  border: 1px solid var(--border);
+}
+
+.status-pill.closed {
+  background: #fff7ed;
+  color: #9a3412;
+  border-color: #fed7aa;
 }
 
 .hero-title {
   font-family: 'Playfair Display', serif;
   font-size: clamp(1.9rem, 5vw, 2.8rem);
-  line-height: 1.2;
+  line-height: 1.18;
   color: var(--navy);
   margin-bottom: 14px;
 }
@@ -183,7 +211,11 @@ body {
   font-size: 0.92rem;
   cursor: pointer;
   border: none;
-  transition: 0.2s ease;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
 }
 
 .btn-primary {
@@ -193,6 +225,11 @@ body {
 
 .btn-primary:hover {
   background: var(--blue-hover);
+}
+
+.btn-primary:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
 }
 
 .btn-outline {
@@ -273,6 +310,7 @@ body {
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .tab-btn.active {
@@ -308,7 +346,6 @@ body {
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--navy);
-  letter-spacing: 0.2px;
 }
 
 .app-badge {
@@ -467,6 +504,16 @@ body {
   max-width: 680px;
 }
 
+.closed-inline-alert {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #7c2d12;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+  margin-bottom: 14px;
+}
+
 .cart-items {
   display: flex;
   flex-direction: column;
@@ -520,16 +567,75 @@ body {
 .checkout-form label {
   font-size: 0.85rem;
   font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
 }
 
-.checkout-form input,
-.checkout-form textarea {
+.checkout-form input[type="text"],
+.checkout-form input[type="email"] {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 10px;
   font-family: inherit;
   font-size: 0.92rem;
+}
+
+.dynamic-field {
+  display: none;
+}
+
+.dynamic-field.show {
+  display: block;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 4px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  margin-top: 2px;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--blue);
+  flex: 0 0 auto;
+}
+
+.validation-msg {
+  font-size: 0.84rem;
+  color: #b91c1c;
+  min-height: 18px;
+}
+
+.checkout-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+/* TESTI INSTAGRAM */
+.testi-card {
+  background: linear-gradient(135deg, var(--bg-soft) 0%, #ffffff 100%);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.testi-copy {
+  max-width: 640px;
 }
 
 /* FAQ */
@@ -562,7 +668,7 @@ body {
 /* FOOTER */
 .footer {
   border-top: 1px solid var(--border);
-  padding: 28px 0 80px;
+  padding: 28px 0 84px;
 }
 
 .footer-inner {
@@ -589,8 +695,82 @@ body {
   z-index: 90;
 }
 
+/* MODALS */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 42, 92, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 200;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.blur-backdrop {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(15, 42, 92, 0.55);
+  z-index: 300;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 20px 45px rgba(15, 42, 92, 0.22);
+  text-align: center;
+  animation: popIn 0.2s ease;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-tag {
+  display: inline-block;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.modal-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: var(--navy);
+}
+
+.modal-desc {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.modal-actions.vertical {
+  grid-template-columns: 1fr;
+}
+
 /* RESPONSIVE HP & TABLET */
-@media (max-width: 768px) {
+@media (max-width: 860px) {
   .brand {
     font-size: 0.92rem;
   }
@@ -618,5 +798,9 @@ body {
 
   .nav-links.open {
     display: flex;
+  }
+
+  .modal-actions {
+    grid-template-columns: 1fr;
   }
 }
